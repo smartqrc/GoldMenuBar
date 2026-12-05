@@ -23,6 +23,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         popover.contentViewController = NSHostingController(rootView: PanelView(store: store))
         popover.behavior = .transient
         popover.animates = true
+        // 让面板底层材质（PanelBackdrop / NSGlassEffectView）能真正采样窗口后方内容
+        popover.contentViewController?.view.wantsLayer = true
+        popover.contentViewController?.view.layer?.backgroundColor = NSColor.clear.cgColor
 
         store.fetchAll()
 
