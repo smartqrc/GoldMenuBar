@@ -2,7 +2,7 @@
 
 一款极简的 macOS 菜单栏黄金价格监视器。小金元宝常驻菜单栏，点开即看三项黄金核心数据，支持价格预警与持仓收益追踪。
 
-![platform](https://img.shields.io/badge/platform-macOS%2011%2B-black) ![license](https://img.shields.io/badge/license-Apache%202.0-green) ![lang](https://img.shields.io/badge/lang-Swift%20%2B%20SwiftUI-orange)
+![platform](https://img.shields.io/badge/platform-macOS%2011%2B-black) ![license](https://img.shields.io/badge/license-MIT--NC-blue) ![lang](https://img.shields.io/badge/lang-Swift%20%2B%20SwiftUI-orange)
 
 ## 功能
 
@@ -35,7 +35,7 @@
 
 ```bash
 mkdir -p "黄金价格.app/Contents/MacOS"
-xcrun swiftc -O main.swift PriceStore.swift PanelView.swift \
+xcrun swiftc -O main.swift PriceStore.swift PanelView.swift GlassSurface.swift \
   -o "黄金价格.app/Contents/MacOS/GoldPrice"
 ```
 
@@ -47,8 +47,14 @@ xcrun swiftc -O main.swift PriceStore.swift PanelView.swift \
 main.swift        # 菜单栏入口（NSStatusItem + Popover）、元宝图标绘制
 PriceStore.swift  # 数据拉取（新浪/东财）、预警逻辑、本地持久化
 PanelView.swift   # SwiftUI 面板 UI（价格卡片 / 预警 / 持仓）
+GlassSurface.swift # Liquid Glass 原生材质桥接（运行时 NSGlassEffectView）
 ```
 
 ## License
 
-[Apache License 2.0](LICENSE)
+本项目采用 [MIT License with NonCommercial Restriction (MIT-NC)](LICENSE)：
+
+- ✅ **非商业使用免费**：个人使用、学术研究、教学、非商业性质的非营利用途均可自由使用、修改与分发。
+- ❌ **禁止未授权商业使用**：销售软件、集成进收费产品/服务、对外商业 SaaS、企业内商业运营使用等，须事先获得作者（smartqrc）书面授权。
+- ⚠️ 说明：MIT-NC 为 MIT 附加非商业条款的自定义许可证（非 SPDX 标准标识，GitHub 会显示为 `View license`），因包含用途限制，严格意义上属于「源码可见（source-available）」许可证而非 OSI 定义的开源许可证。
+- 历史版本 v1.0.0–v1.0.3 以 Apache 2.0 发布，该许可不可追溯撤销；自本次提交起的代码适用 MIT-NC。
